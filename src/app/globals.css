@@ -63,6 +63,26 @@
   @apply inset-auto top-navbar right-6 m-0 mt-2 w-56 rounded-2xl p-2 glacier-frost;
 }
 
+/* Halos du fond : des dégradés, car de grands éléments en blur() font planter Safari sur iPhone */
+@utility bg-halos {
+  background-image:
+    radial-gradient(
+      circle 420px at 245px 165px,
+      --alpha(var(--color-glacier-100) / 90%),
+      transparent
+    ),
+    radial-gradient(
+      circle 450px at calc(100% - 254px) calc(25% + 350px),
+      --alpha(var(--color-cyan-50) / 90%),
+      transparent
+    ),
+    radial-gradient(
+      circle 370px at calc(25% + 275px) calc(100% - 195px),
+      --alpha(var(--color-glacier-100) / 60%),
+      transparent
+    );
+}
+
 @utility bg-dots {
   background-image: radial-gradient(var(--color-glacier-100) 1px, transparent 1px);
   background-size: 32px 32px;
